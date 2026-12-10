@@ -19,6 +19,8 @@ requirements.txt  # e2b, requests
 - Tiap chat punya `sessionID` opencode sendiri → inget konteks per chat.
 - Sandbox di-kill / hilang → otomatis dibuat baru dan sesi di-reset.
 - **`AGENTS.md` (persona/memory) otomatis dipasang** ke `/home/user/AGENTS.md` di dalam sandbox saat pertama connect/create, lalu semua perintah opencode dijalankan dari `/home/user` supaya instruksi itu kepakai.
+- **Terima file dari Telegram** (dokumen, foto, video, audio, voice, animasi, sticker): diunduh ke `/home/user/uploads/<chat_id>/<msg_id>_<nama>` di sandbox, lalu opencode yang proses. Caption dipakai sebagai instruksi.
+- **Kirim file dari sandbox ke chat** lewat `/get <path>` (maks `MAX_SEND_MB`).`/ls <path>` untuk lihat isi folder.
 
 ## Deploy ke GitHub + bot-hosting.net
 
@@ -59,6 +61,8 @@ git push -u origin main
 | `CMD_TIMEOUT` | tidak | `180` | batas detik satu perintah opencode |
 | `OC_MODEL` | tidak | `opencode/big-pickle` | model default |
 | `OC_AUTO` | tidak | `true` | auto-approve tool di dalam sandbox |
+| `MAX_RECV_MB` | tidak | `20` | batas file yang diterima dari Telegram |
+| `MAX_SEND_MB` | tidak | `50` | batas file yang dikirim ke Telegram (`/get`) |
 | `TG_ALLOWED_IDS` | tidak | kosong | whitelist user id (koma) |
 | `TG_OWNER_ID` | tidak | `0` | user id owner (`/shell`) |
 | `OC_ENABLE_SHELL` | tidak | `false` | buka `/shell` (owner) |
@@ -68,6 +72,8 @@ git push -u origin main
 - `/model` — lihat / ganti model
   - `/model bigpickle` → `opencode/big-pickle`
   - `/model deepseek` → `opencode/deepseek-v4.1-flash-free`
+- `/get <path>` — kirim file dari sandbox ke chat (maks 50 MB)
+- `/ls <path>` — lihat isi folder di sandbox
 - `/reset` — sesi opencode baru untuk chat ini
 - `/id` — user & chat ID
 - `/env` — info sandbox & model
