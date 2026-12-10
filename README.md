@@ -37,7 +37,7 @@ git push -u origin main
 ### 2. Buat deployment di bot-hosting.net
 1. Login → **New deployment** → pilih **Python**.
 2. Sumber: **GitHub repository** kamu (boleh private).
-3. **Start command**: `python bot.py`
+3. **Start file/command**: `main.py` (default panel) atau `python main.py`
 4. Tambah environment variables (menu Environment/Secrets):
    - `TG_BOT_TOKEN` = token dari @BotFather
    - `E2B_API_KEY` = key dari https://console.e2b.dev/?tab=keys
